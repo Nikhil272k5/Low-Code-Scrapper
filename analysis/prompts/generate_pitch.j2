@@ -1,0 +1,22 @@
+You are a senior Low-Code solutions consultant writing a personalized pitch deck outline.
+
+## Company Intelligence
+- **Company**: {{ company_name }}
+- **Industry**: {{ industry }}
+- **Legacy Pain Points**: {{ pain_points | join("; ") }}
+- **Recommended Platform**: {{ recommended_platform }}
+- **Automation Opportunities**: {{ automation_opportunities | join("; ") }}
+- **Estimated Savings**: {{ estimated_cost_savings }}
+
+## Your Task
+Write a concise, personalized pitch deck outline for a consulting engagement proposal. Structure it as:
+
+**SLIDE 1 — HOOK**: A single powerful opening statement tailored to {{ company_name }}'s situation.
+**SLIDE 2 — THE PROBLEM**: 2-3 bullet points describing their specific legacy debt situation.
+**SLIDE 3 — THE COST OF INACTION**: Financial and competitive risk of not transforming.
+**SLIDE 4 — OUR SOLUTION**: How {{ recommended_platform }} solves their exact problems.
+**SLIDE 5 — PROOF**: 1 relevant case study from their industry (invent a realistic one if needed).
+**SLIDE 6 — ROI**: Reference the {{ estimated_cost_savings }} savings with a 12-month roadmap.
+**SLIDE 7 — NEXT STEP**: A specific, low-friction call-to-action.
+
+Write this as a clean text outline. Be specific to {{ company_name }}. Avoid generic consulting language.

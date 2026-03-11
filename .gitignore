@@ -1,0 +1,5 @@
+.env
+output/leads.csv
+__pycache__/
+*.pyc
+.pytest_cache/

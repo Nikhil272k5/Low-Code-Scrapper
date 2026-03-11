@@ -1,0 +1,189 @@
+================================================================================
+        LOW-CODE OPPORTUNITY HUNTER — PRESENTATION SPEECH SCRIPT
+                    (3-5 Minutes Speaking Time)
+================================================================================
+
+
+SLIDE 1 — INTRODUCTION (30 seconds)
+================================================================================
+
+"Good [morning/afternoon], everyone.
+
+My name is [Your Name], and today I'm going to present my project called the
+Low-Code Opportunity Hunter.
+
+In one line — this is an AI-powered automated lead generation agent that finds
+companies stuck with legacy technology, researches them, analyzes them using
+Google's Gemini AI, and writes personalized consulting pitches — all in under
+5 minutes.
+
+Let me walk you through how and why I built this."
+
+
+SLIDE 2 — PROBLEM STATEMENT (30 seconds)
+================================================================================
+
+"So what's the problem?
+
+There's a massive market for low-code consulting. Companies like Appian,
+OutSystems, and Microsoft Power Platform help businesses modernize their old
+systems. But the biggest challenge for consultants is *finding the right leads*.
+
+Today, sales teams spend days — sometimes weeks — manually searching job boards,
+researching companies on LinkedIn, and writing custom pitch emails.
+
+The question I asked was: Can we automate this entire research process with AI?"
+
+
+SLIDE 3 — SOLUTION (30 seconds)
+================================================================================
+
+"The answer is yes. I built an end-to-end automated pipeline that does
+everything a human researcher would do, but in minutes instead of days.
+
+Here's how it works in plain English:
+
+Step 1 — It searches job boards for companies hiring legacy technology roles
+like COBOL developers and mainframe engineers. This signals legacy debt.
+
+Step 2 — It enriches each company with their domain, industry, size, and
+contact information using APIs like Clearbit and Hunter.io.
+
+Step 3 — It sends each company's profile to Google Gemini AI, which analyzes
+their digital transformation readiness and scores them on a scale of 1 to 10.
+
+Step 4 — The AI writes a personalized 7-slide pitch outline for each company.
+
+Step 5 — It scores, ranks, and exports the top 20 leads into a CSV file."
+
+
+SLIDE 4 — TECHNOLOGIES USED (30 seconds)
+================================================================================
+
+"Let me quickly cover the tech stack:
+
+The core language is Python 3.10 with async programming using asyncio and
+aiohttp for fast, non-blocking API calls.
+
+For AI, I'm using Google Gemini 2.0 Flash with Jinja2 prompt templates.
+
+For data scraping, I'm using the Adzuna job search API, with Clearbit and
+Hunter.io for company enrichment.
+
+Pydantic handles data validation, Pandas handles CSV export, and the Rich
+library gives us beautiful terminal output with progress bars and tables.
+
+The entire system has a graceful fallback mechanism — if any API is unavailable,
+it automatically switches to bundled mock data, so the app always works."
+
+
+SLIDE 5 — SYSTEM ARCHITECTURE (30 seconds)
+================================================================================
+
+"Here's the architecture. It's a 7-step linear pipeline:
+
+Scrape Indeed and Glassdoor in parallel → Aggregate companies by name →
+Enrich with company data → Analyze with Gemini AI → Generate pitches →
+Score and rank → Export top 20 to CSV.
+
+Each step is in its own module: the scraper module, enrichment module,
+analysis module, and pipeline orchestrator. The orchestrator coordinates
+everything — it's the brain of the system.
+
+This modular design means I can swap any component. For example, I could
+replace the Adzuna scraper with a LinkedIn scraper without touching the
+rest of the code."
+
+
+SLIDE 6 — FEATURE WALKTHROUGH (45 seconds)
+================================================================================
+
+"Let me walk through the key features:
+
+First, the scraping. The system searches 8 legacy-tech keywords like
+'Legacy Java Developer', 'COBOL Developer', and 'Mainframe Developer'
+across two job board sources. It deduplicates results by company name
+and job title.
+
+Second, aggregation. Companies are grouped and filtered — only companies
+with 2 or more legacy job postings are kept. This threshold ensures we
+only target companies with a real legacy debt signal.
+
+Third, the AI analysis. I designed two Jinja2 prompt templates — one for
+company analysis that returns structured JSON, and one for pitch generation.
+The system validates every AI response to ensure valid score ranges, platform
+names, and confidence levels.
+
+Fourth, the scoring formula: 40 percent weight on legacy job count,
+60 percent on the AI's digital transformation score. This balances real-world
+data with AI intelligence.
+
+Finally, the output is a professional 17-column CSV ready for import into
+any CRM or spreadsheet tool."
+
+
+SLIDE 7 — DEMO EXPLANATION (30 seconds)
+================================================================================
+
+"Let me show you a quick demo.
+
+I run one command: python run_agent.py
+
+You can see the 7 steps executing in sequence, with progress bars showing
+real-time progress. The scraping phase collects job postings, the enrichment
+phase adds company data, and the AI analysis phase scores each company.
+
+At the end, a summary table shows all 20 leads ranked by score, with their
+industry, legacy job count, digital transformation score, recommended
+platform, and projected annual savings.
+
+The full output is saved to output/leads.csv — ready to open in Excel."
+
+
+SLIDE 8 — CHALLENGES FACED (20 seconds)
+================================================================================
+
+"Some challenges I faced:
+
+First, API rate limiting. Gemini and Adzuna have request limits, so I
+implemented rate limiting with minimum 1-second gaps between calls and
+batch processing with 5 companies at a time.
+
+Second, JSON parsing. Gemini sometimes returns JSON wrapped in markdown
+code fences. I had to write a fence-stripping function and implement
+retry logic with validation.
+
+Third, async coordination. Managing concurrent API calls while respecting
+rate limits required careful use of asyncio.gather and asyncio.sleep."
+
+
+SLIDE 9 — FUTURE IMPROVEMENTS (20 seconds)
+================================================================================
+
+"For future improvements, I'd add:
+
+A real-time web dashboard using something like Streamlit, so users can
+filter and explore leads visually.
+
+CRM integration — automatically pushing leads into Salesforce or HubSpot.
+
+More job board sources like LinkedIn and Stack Overflow.
+
+And historical tracking — running the agent weekly and comparing leads
+over time to identify trending opportunities."
+
+
+SLIDE 10 — CONCLUSION (15 seconds)
+================================================================================
+
+"To summarize — the Low-Code Opportunity Hunter automates the entire lead
+research pipeline. It turns what used to be days of manual research into
+a 5-minute automated process, producing 20 high-intent leads with
+AI-powered analysis and personalized pitch outlines.
+
+Thank you for your time. I'm happy to take any questions."
+
+
+================================================================================
+                            END OF SCRIPT
+================================================================================
